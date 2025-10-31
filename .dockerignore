@@ -1,0 +1,19 @@
+.git
+.github
+.vscode
+.idea
+venv
+.venv
+coverage
+tmp
+logs
+Dockerfile.*
+docker-compose*.yml
+.env*
+readme.md
+LICENSE
+shares/
+mnt/
+# Only keep what we need for the image:
+!Dockerfile
+!docker-entrypoint.sh

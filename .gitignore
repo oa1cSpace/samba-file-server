@@ -1,0 +1,36 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors/IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# Docker/Compose
+*.pid
+*.tar
+*.img
+docker-compose.override.yml
+.env
+.env.local
+.env.*.local
+
+# Logs & tmp
+*.log
+logs/
+tmp/
+.cache/
+
+# Local shares (avoid committing real data)
+shares/
+mnt/
+# Example: if you ever mirror host dirs into repo
+/mnt/storage/
+
+# Generated
+dist/
+build/
+coverage/

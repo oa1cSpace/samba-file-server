@@ -1,0 +1,38 @@
+---
+
+services:
+  samba-server:
+    #build: .
+    image: soer42/samba-file-server
+    container_name: samba-file-server
+    restart: unless-stopped
+    ports:
+      - "137:137/udp"
+      - "138:138/udp"
+      - "139:139"
+      - "445:445"
+    environment:
+      # Users with explicit share mappings
+      - SAMBA_USER_ALICE=alice123:/external/alice
+      
+      # Guest share
+      - SAMBA_SHARE_GUEST=/external/guest
+      
+      # Timezone
+      - TZ=UTC
+    volumes:
+      # Mount external HDDs - explicit mappings
+      #- /mnt/seagate_300GB/guest:/external/guest:rw
+      #- /mnt/seagate_300GB/alice:/external/alice:rw
+      - /mnt/storage/shares/guest:/external/guest:rw
+      - /mnt/storage/shares/alice:/external/alice:rw
+      
+      # Config persistence
+      - samba-config:/etc/samba
+      - samba-logs:/var/log/samba
+      
+    privileged: true  # Needed for proper file permissions on external mounts
+
+volumes:
+  samba-config:
+  samba-logs:
